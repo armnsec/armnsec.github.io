@@ -88,10 +88,18 @@ a.link:hover { text-decoration-color: var(--color-accent); }
 @media (max-width: 52rem) { .nav__links .nav__page { display: none; } }
 
 /* ---- hero ---- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: var(--space-2xl); align-items: center; padding-block: var(--space-3xl) var(--space-2xl); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: var(--space-2xl); align-items: center; padding-block: var(--space-2xl) var(--space-xl); }
 .hero__head h1 { max-width: 14ch; }
 .hero .lead { margin-top: var(--space-lg); max-width: 42ch; font-size: var(--text-lead); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+
+/* ---- about ---- */
+.about { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.5fr); gap: var(--space-xl); align-items: start; }
+.about h2 { font-size: var(--text-title); }
+.about p { color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.5; max-width: 60ch; }
+.about p + p { margin-top: var(--space-md); }
+@media (max-width: 52rem) { .about { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
+.row--solo { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 75rem) { .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-2xl) var(--space-xl); } .hero__head h1 { max-width: 18ch; } }
 
 /* ---- profile console (the signature) ---- */
@@ -110,12 +118,12 @@ a.link:hover { text-decoration-color: var(--color-accent); }
 .crow__v .meter { margin-top: var(--space-xs); }
 
 /* ---- generic section ---- */
-.section { padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
-.section__head { max-width: 46ch; margin-bottom: var(--space-2xl); }
+.section { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.section__head { max-width: 46ch; margin-bottom: var(--space-xl); }
 .section__head h2 { margin-bottom: var(--space-md); }
 
 /* ---- figure band ---- */
-.figband { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); color: var(--color-ink); }
+.figband { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); color: var(--color-ink); }
 .figband__caption { color: var(--color-muted); margin-top: var(--space-sm); }
 .figband h2 { margin-bottom: var(--space-sm); }
 @media (max-width: 52rem) { .figband { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
@@ -138,7 +146,7 @@ a.link:hover { text-decoration-color: var(--color-accent); }
 @media (max-width: 52rem) { .row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); } }
 
 /* ---- contact ---- */
-.contact { padding-block: var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); }
+.contact { padding-block: var(--space-2xl) var(--space-3xl); border-top: var(--rule-hair) solid var(--color-rule); }
 .contact h2 { margin-bottom: var(--space-md); }
 .contact .lead { max-width: 48ch; margin-bottom: var(--space-xl); }
 .contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
@@ -163,6 +171,7 @@ a.link:hover { text-decoration-color: var(--color-accent); }
   <div class="container nav__row">
     <a class="brand" href="#top">armnsec</a>
     <nav class="nav__links" aria-label="Primary">
+      <a class="nav__page" href="#about">About</a>
       <a class="nav__page" href="#focus">Focus</a>
       <a class="nav__page" href="#experience">Experience</a>
       <a class="nav__page" href="#certs">Certifications</a>
@@ -207,6 +216,16 @@ a.link:hover { text-decoration-color: var(--color-accent); }
     </div>
   </section>
 
+  <section class="container section" id="about">
+    <div class="about">
+      <h2>About</h2>
+      <div>
+        <p>I'm a final-year Computer Science student and a working security intern. Most of my time goes into breaking web, API and mobile applications in the lab and before they ship, then securing the cloud they run on.</p>
+        <p>I'm ranked in the top 1% on TryHackMe and working toward offensive-security and SOC roles, backing hands-on practice with the eJPT and cloud certifications.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="container figband" aria-label="TryHackMe ranking">
     <p class="fig">1%</p>
     <div>
@@ -229,6 +248,8 @@ a.link:hover { text-decoration-color: var(--color-accent); }
           <li>Nmap</li>
           <li>OWASP ZAP proxy</li>
           <li>MobSF and Frida</li>
+          <li>SQLmap</li>
+          <li>Metasploit</li>
         </ul>
       </div>
       <div class="focus__col">
@@ -238,6 +259,7 @@ a.link:hover { text-decoration-color: var(--color-accent); }
           <li>AWS IAM, EC2, CloudWatch</li>
           <li>Google Cloud Platform</li>
           <li>Secrets and key management</li>
+          <li>VPC and firewall rules</li>
           <li>Hardening and review</li>
         </ul>
       </div>
@@ -247,6 +269,7 @@ a.link:hover { text-decoration-color: var(--color-accent); }
         <ul class="toollist">
           <li>SIEM and log analysis</li>
           <li>MITRE ATT&amp;CK mapping</li>
+          <li>Wireshark</li>
           <li>Alert triage</li>
           <li>Threat detection</li>
         </ul>
@@ -268,12 +291,37 @@ a.link:hover { text-decoration-color: var(--color-accent); }
           Web, API and backend security testing before deployment, and cloud security work across AWS and Google Cloud.
         </div>
       </div>
-      <div class="row">
+      <div class="row row--solo">
         <div>
           <div class="row__title">B.Tech, Computer Science &amp; Engineering</div>
           <div class="row__meta">2023 to 2027</div>
         </div>
-        <div class="row__body"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="learning">
+    <div class="section__head">
+      <h2>Currently learning</h2>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div>
+          <div class="row__title">SOC Level 1</div>
+          <div class="row__meta">TryHackMe path</div>
+        </div>
+        <div class="row__body">
+          Alerting and SIEM, endpoint and network monitoring, threat intelligence and digital forensics.
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="row__title">Offensive labs</div>
+          <div class="row__meta">Weekly practice</div>
+        </div>
+        <div class="row__body">
+          Web, network and privilege-escalation rooms to keep practical exploitation skills sharp.
+        </div>
       </div>
     </div>
   </section>
