@@ -100,6 +100,14 @@ a.link:hover { text-decoration-color: var(--color-accent); }
 .about p + p { margin-top: var(--space-md); }
 @media (max-width: 52rem) { .about { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
 .row--solo { grid-template-columns: minmax(0, 1fr); }
+
+/* ---- quick facts ---- */
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-rule); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.fact { padding: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
+.fact:first-child { border-left: 0; }
+.fact__v { font-size: var(--text-title); font-weight: 600; color: var(--color-ink); letter-spacing: -0.01em; }
+.fact__k { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
+@media (max-width: 52rem) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fact:nth-child(odd) { border-left: 0; } .fact:nth-child(n+3) { border-top: var(--rule-hair) solid var(--color-rule); } }
 @media (max-width: 75rem) { .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-2xl) var(--space-xl); } .hero__head h1 { max-width: 18ch; } }
 
 /* ---- profile console (the signature) ---- */
@@ -216,12 +224,21 @@ a.link:hover { text-decoration-color: var(--color-accent); }
     </div>
   </section>
 
+  <section class="container" aria-label="At a glance">
+    <div class="facts">
+      <div class="fact"><div class="fact__v">Top 1%</div><div class="fact__k">TryHackMe global rank</div></div>
+      <div class="fact"><div class="fact__v">eJPT</div><div class="fact__k">Certified pentester</div></div>
+      <div class="fact"><div class="fact__v">AWS + GCP</div><div class="fact__k">Cloud security</div></div>
+      <div class="fact"><div class="fact__v">Open</div><div class="fact__k">To new roles</div></div>
+    </div>
+  </section>
+
   <section class="container section" id="about">
     <div class="about">
       <h2>About</h2>
       <div>
-        <p>I'm a final-year Computer Science student and a working security intern. Most of my time goes into breaking web, API and mobile applications in the lab and before they ship, then securing the cloud they run on.</p>
-        <p>I'm ranked in the top 1% on TryHackMe and working toward offensive-security and SOC roles, backing hands-on practice with the eJPT and cloud certifications.</p>
+        <p>I’m a final-year Computer Science student and a working security intern. Most of my time goes into breaking web, API and mobile applications in the lab and before they ship, then securing the cloud they run on.</p>
+        <p>I’m ranked in the top 1% on TryHackMe and working toward offensive-security and SOC roles, backing hands-on practice with the eJPT and cloud certifications.</p>
       </div>
     </div>
   </section>
@@ -273,6 +290,26 @@ a.link:hover { text-decoration-color: var(--color-accent); }
           <li>Alert triage</li>
           <li>Threat detection</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="approach">
+    <div class="section__head">
+      <h2>How I work</h2>
+    </div>
+    <div class="focus">
+      <div class="focus__col">
+        <h3>Scope and recon</h3>
+        <p>Map the attack surface (endpoints, APIs, auth flows and cloud config) before touching anything.</p>
+      </div>
+      <div class="focus__col">
+        <h3>Test and exploit</h3>
+        <p>Work the OWASP Top 10 and beyond by hand, confirm every finding, and rule out false positives.</p>
+      </div>
+      <div class="focus__col">
+        <h3>Report and retest</h3>
+        <p>Clear write-ups with impact, reproduction steps and fixes, then verify the patch actually holds.</p>
       </div>
     </div>
   </section>
