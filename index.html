@@ -73,7 +73,6 @@ h3 { font-weight: 500; font-stretch: 100%; letter-spacing: -0.01em; }
 .btn--secondary { border-color: var(--color-rule-2); }
 .btn--secondary:hover { background: var(--color-paper-2); }
 .btn:active { transform: translateY(1px); }
-.meter { height: 2px; background: var(--color-rule-2); } .meter > span { display: block; height: 100%; background: var(--color-accent); }
 a.link { color: inherit; text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
 a.link:hover { text-decoration-color: var(--color-accent); }
 
@@ -82,9 +81,9 @@ a.link:hover { text-decoration-color: var(--color-accent); }
 .nav__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-md); }
 .brand { font-weight: 600; letter-spacing: -0.01em; color: var(--color-ink); text-decoration: none; }
 .nav__links { display: flex; align-items: center; gap: var(--space-lg); }
-.nav__links a { font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; }
-.nav__links a:hover { color: var(--color-ink); }
-.nav__cta { margin-left: var(--space-xs); }
+.nav__page { font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; }
+.nav__page:hover { color: var(--color-ink); }
+.nav__cta { margin-left: var(--space-xs); font-size: var(--text-sm); }
 @media (max-width: 52rem) { .nav__links .nav__page { display: none; } }
 
 /* ---- hero ---- */
@@ -123,7 +122,6 @@ a.link:hover { text-decoration-color: var(--color-accent); }
 .crow:last-child { border-bottom: 0; }
 .crow__k { font-size: var(--text-sm); color: var(--color-muted); font-weight: 500; }
 .crow__v { color: var(--color-ink); }
-.crow__v .meter { margin-top: var(--space-xs); }
 
 /* ---- generic section ---- */
 .section { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
@@ -168,9 +166,80 @@ a.link:hover { text-decoration-color: var(--color-accent); }
 .foot__links a:hover { color: var(--color-ink); }
 .foot__note { color: var(--color-muted); font-size: var(--text-sm); margin-top: var(--space-md); }
 
-/* ---- the one settle ---- */
-.settle { animation: settle var(--dur-long) var(--ease-out) both; }
-@keyframes settle { from { opacity: 0.6; } }
+/* ---- colour ---- */
+:root { --c-red: oklch(74% 0.15 25); --c-amber: oklch(82% 0.13 80); --c-green: oklch(80% 0.14 150); --c-teal: oklch(82% 0.11 190); --c-pink: oklch(78% 0.13 350); }
+.console__id { background: var(--color-accent); }
+.console__name, .console__role { color: var(--color-accent-ink); }
+.console__state { color: var(--c-green); }
+.fact:nth-child(1) .fact__v { color: var(--color-accent); }
+.fact:nth-child(2) .fact__v { color: var(--c-green); }
+.fact:nth-child(3) .fact__v { color: var(--c-amber); }
+.fact:nth-child(4) .fact__v { color: var(--c-pink); }
+.figband { background: var(--color-accent); color: var(--color-accent-ink); }
+.figband .fig, .figband__caption { color: var(--color-accent-ink); }
+#focus .focus__col { border-top: 3px solid var(--c); padding-top: var(--space-md); }
+#focus h3 { color: var(--c); }
+
+/* ---- projects ---- */
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--color-paper-2); margin-bottom: var(--space-lg); }
+.feature__text, .scores { padding: var(--space-xl); }
+.feature__text p { color: var(--color-ink-2); margin-block: var(--space-sm) var(--space-lg); }
+.feature__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.scores { list-style: none; margin: 0; background: var(--color-paper-3); }
+.scores li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.scores li:last-child { border-bottom: 0; }
+.scores b { font-size: var(--text-2xl); font-weight: 300; font-variant-numeric: tabular-nums; color: var(--c); }
+.scores small { display: block; font-size: var(--text-sm); color: var(--color-muted); }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+.project { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); border-top: 3px solid var(--c); background: color-mix(in oklab, var(--c) 13%, var(--color-paper)); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.project:hover { background: color-mix(in oklab, var(--c) 22%, var(--color-paper)); }
+.project p { color: var(--color-ink-2); }
+.project span { margin-top: auto; padding-top: var(--space-sm); font-size: var(--text-sm); color: var(--c); }
+@media (max-width: 60rem) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 52rem) { .feature { grid-template-columns: minmax(0, 1fr); } .feature__text, .scores { padding: var(--space-lg); } }
+@media (max-width: 40rem) { .projects { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- interactive styles ---- */
+.nav { isolation: isolate; }
+.nav::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
+.nav__page { position: relative; padding-block: var(--space-2xs); }
+.nav__page::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-short) var(--ease-out); }
+.nav__page:hover::after, .nav__page:focus-visible::after { transform: scaleX(1); }
+.hero h1 span { display: inline-block; }
+.console { position: relative; overflow: clip; }
+.console::after { content: ""; position: absolute; inset: 0; border-bottom: 2px solid var(--c-green); background: linear-gradient(transparent 70%, color-mix(in oklab, var(--c-green) 22%, transparent)); transform: translateY(-101%); pointer-events: none; }
+.scores li { position: relative; }
+.scores li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.scores li::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--c); transform: scaleX(var(--s)); transform-origin: left; }
+#approach .focus__col { position: relative; padding-top: var(--space-md); }
+#approach .focus__col::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--color-accent); transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out); }
+  .project { transition: background-color var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out); }
+  .btn:hover { translate: 0 -2px; }
+  .project:hover { translate: 0 -6px; }
+}
+
+/* ---- motion: on load, then on scroll. Without view() support everything is simply visible. ---- */
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+@keyframes slide { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes fill { to { transform: scaleX(1); } }
+@keyframes scan { from { transform: translateY(-101%); } to { transform: translateY(101%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span { animation: rise 700ms var(--ease-out) calc(var(--i) * 70ms) both; }
+  .hero .lead, .hero__actions { animation: rise 700ms var(--ease-out) 520ms both; }
+  .console::after { animation: scan 1800ms ease-in-out 300ms both; }
+  .crow { animation: slide 500ms var(--ease-out) calc(700ms + var(--i) * 170ms) both; }
+  @supports (animation-timeline: view()) {
+    .nav::after { animation: fill linear both; animation-timeline: scroll(); }
+    .section__head, .about > *, .feature, .project, #focus .focus__col, .figband > div, .contact > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .figband .fig, .row { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .scores li::after, #approach .focus__col::before { animation: draw linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    #approach .focus__col:nth-child(2)::before { animation-range: cover 12% cover 42%; }
+    #approach .focus__col:nth-child(3)::before { animation-range: cover 22% cover 50%; }
+  }
+}
 </style>
 </head>
 <body>
@@ -179,6 +248,7 @@ a.link:hover { text-decoration-color: var(--color-accent); }
   <div class="container nav__row">
     <a class="brand" href="#top">armnsec</a>
     <nav class="nav__links" aria-label="Primary">
+      <a class="nav__page" href="#projects">Projects</a>
       <a class="nav__page" href="#about">About</a>
       <a class="nav__page" href="#focus">Focus</a>
       <a class="nav__page" href="#experience">Experience</a>
@@ -191,16 +261,16 @@ a.link:hover { text-decoration-color: var(--color-accent); }
 <main id="top">
 
   <section class="container hero">
-    <div class="hero__head settle">
-      <h1>I find the flaws before attackers do.</h1>
-      <p class="lead">A security analyst in web, API and mobile penetration testing.</p>
+    <div class="hero__head">
+      <h1><span style="--i: 0">I</span> <span style="--i: 1">find</span> <span style="--i: 2">the</span> <span style="--i: 3">flaws</span> <span style="--i: 4">before</span> <span style="--i: 5">attackers</span> <span style="--i: 6">do.</span></h1>
+      <p class="lead">Final-year student and security intern testing web, API and mobile apps.</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="mailto:armanchaudhary.dev@gmail.com">Get in touch</a>
         <a class="btn btn--secondary" href="https://github.com/armnsec" target="_blank" rel="noopener">View GitHub</a>
       </div>
     </div>
 
-    <div class="console" role="img" aria-label="Profile summary for Mohd Arman Chaudhary, cybersecurity analyst, available for work.">
+    <div class="console">
       <div class="console__bar">
         <span class="console__who">armnsec / profile</span>
         <span class="console__state">available for work</span>
@@ -210,15 +280,13 @@ a.link:hover { text-decoration-color: var(--color-accent); }
         <div class="console__role">Cybersecurity Analyst, VAPT</div>
       </div>
       <div class="console__rows">
-        <div class="crow"><span class="crow__k">Focus</span><span class="crow__v">Web, API and mobile penetration testing</span></div>
-        <div class="crow"><span class="crow__k">Cloud</span><span class="crow__v">AWS and Google Cloud</span></div>
-        <div class="crow"><span class="crow__k">Monitoring</span><span class="crow__v">SOC analysis, SIEM and log review</span></div>
-        <div class="crow"><span class="crow__k">Based in</span><span class="crow__v">Lucknow, India</span></div>
-        <div class="crow">
+        <div class="crow" style="--i: 0"><span class="crow__k">Focus</span><span class="crow__v">Web, API and mobile penetration testing</span></div>
+        <div class="crow" style="--i: 1"><span class="crow__k">Cloud</span><span class="crow__v">AWS and Google Cloud</span></div>
+        <div class="crow" style="--i: 2"><span class="crow__k">Monitoring</span><span class="crow__v">SOC analysis, SIEM and log review</span></div>
+        <div class="crow" style="--i: 3"><span class="crow__k">Based in</span><span class="crow__v">Lucknow, India</span></div>
+        <div class="crow" style="--i: 4">
           <span class="crow__k">TryHackMe</span>
-          <span class="crow__v">Top 1%
-            <span class="meter" aria-hidden="true"><span style="width:96%"></span></span>
-          </span>
+          <span class="crow__v">Top 1%</span>
         </div>
       </div>
     </div>
@@ -233,11 +301,66 @@ a.link:hover { text-decoration-color: var(--color-accent); }
     </div>
   </section>
 
+  <section class="container section" id="projects">
+    <div class="section__head">
+      <h2>Projects</h2>
+      <p class="lead">Lab work I built, broke and wrote up. All of it is public on GitHub.</p>
+    </div>
+    <div class="feature">
+      <div class="feature__text">
+        <h3>Vulnerable web app and VAPT report</h3>
+        <p>I built a deliberately insecure Flask app, pentested it, wrote a working proof of concept for each bug, and reported all four with CVSS 3.1 scores and fixes.</p>
+        <div class="feature__actions">
+          <a class="btn btn--primary" href="https://github.com/armnsec/vuln-flask-lab/blob/HEAD/REPORT.md" target="_blank" rel="noopener">Read the report</a>
+          <a class="btn btn--secondary" href="https://github.com/armnsec/vuln-flask-lab" target="_blank" rel="noopener">See the code</a>
+        </div>
+      </div>
+      <ul class="scores" aria-label="Findings with CVSS 3.1 scores">
+        <li style="--c: var(--c-red); --s: 0.98"><b>9.8</b><div>SQL injection, login bypass<small>Injection</small></div></li>
+        <li style="--c: var(--c-amber); --s: 0.75"><b>7.5</b><div>IDOR, other users’ data exposed<small>Broken access control</small></div></li>
+        <li style="--c: var(--color-accent); --s: 0.61"><b>6.1</b><div>Reflected XSS<small>Injection</small></div></li>
+        <li style="--c: var(--c-green); --s: 0.37"><b>3.7</b><div>Debug mode and verbose errors<small>Security misconfiguration</small></div></li>
+      </ul>
+    </div>
+    <div class="projects">
+      <a class="project" style="--c: var(--color-accent)" href="https://github.com/armnsec/api-sentinel" target="_blank" rel="noopener">
+        <h3>API security scanner</h3>
+        <p>Checks a REST API against the OWASP API Top 10, scores each finding and can fail a CI build on serious ones.</p>
+        <span>Python, OWASP API Top 10, CVSS</span>
+      </a>
+      <a class="project" style="--c: var(--c-green)" href="https://github.com/armnsec/mobsec-report" target="_blank" rel="noopener">
+        <h3>Mobile app analyzer</h3>
+        <p>Sends an Android APK through MobSF and turns the raw output into a report mapped to OWASP MASVS.</p>
+        <span>Python, MobSF, MASVS</span>
+      </a>
+      <a class="project" style="--c: var(--c-red)" href="https://github.com/armnsec/active-directory-internal-pentest-lab" target="_blank" rel="noopener">
+        <h3>Active Directory lab</h3>
+        <p>An internal attack chain on a simulated Windows domain, from enumeration to lateral movement.</p>
+        <span>BloodHound, CrackMapExec, Impacket</span>
+      </a>
+      <a class="project" style="--c: var(--c-teal)" href="https://github.com/armnsec/task-api-devsecops" target="_blank" rel="noopener">
+        <h3>DevSecOps pipeline</h3>
+        <p>Tests, scans and builds a Flask API on every push, and blocks the release on high or critical CVEs.</p>
+        <span>GitHub Actions, Docker, Trivy, Bandit</span>
+      </a>
+      <a class="project" style="--c: var(--c-amber)" href="https://github.com/armnsec/wireless-security-lab-wifi-pentesting" target="_blank" rel="noopener">
+        <h3>Wireless security lab</h3>
+        <p>WPA2 handshake capture, password cracking and an evil twin attack on my own lab network.</p>
+        <span>Aircrack-ng, Hashcat, Wireshark</span>
+      </a>
+      <a class="project" style="--c: var(--c-pink)" href="https://github.com/armnsec/web-app-pentest-report" target="_blank" rel="noopener">
+        <h3>DVWA pentest report</h3>
+        <p>SQL injection, XSS, CSRF, IDOR and file inclusion, each with screenshots and a write-up.</p>
+        <span>Burp Suite, SQLMap, Hashcat</span>
+      </a>
+    </div>
+  </section>
+
   <section class="container section" id="about">
     <div class="about">
       <h2>About</h2>
       <div>
-        <p>I’m a final-year Computer Science student and a working security intern. Most of my time goes into breaking web, API and mobile applications in the lab and before they ship, then securing the cloud they run on.</p>
+        <p>I’m a final-year Computer Science student and a working security intern. At work I test web apps and APIs before they ship and look after the AWS and Google Cloud setup they run on. In my own lab I build vulnerable apps, write scanners and document what I find.</p>
         <p>I’m ranked in the top 1% on TryHackMe and working toward offensive-security and SOC roles, backing hands-on practice with the eJPT and cloud certifications.</p>
       </div>
     </div>
@@ -257,7 +380,7 @@ a.link:hover { text-decoration-color: var(--color-accent); }
       <p class="lead">Three sides of the same job: break into the application, secure the cloud it runs on, and watch for what gets through.</p>
     </div>
     <div class="focus">
-      <div class="focus__col">
+      <div class="focus__col" style="--c: var(--c-red)">
         <h3>Offensive security</h3>
         <p>Web, API and mobile penetration testing against the OWASP Top 10, with clear, reproducible reports.</p>
         <ul class="toollist">
@@ -265,22 +388,22 @@ a.link:hover { text-decoration-color: var(--color-accent); }
           <li>Nmap</li>
           <li>OWASP ZAP proxy</li>
           <li>MobSF and Frida</li>
-          <li>SQLmap</li>
+          <li>SQLMap</li>
           <li>Metasploit</li>
         </ul>
       </div>
-      <div class="focus__col">
+      <div class="focus__col" style="--c: var(--c-teal)">
         <h3>Cloud security</h3>
-        <p>Securing workloads and identities across AWS and Google Cloud, from access control to logging.</p>
+        <p>Network controls, deployment and log monitoring across AWS and Google Cloud.</p>
         <ul class="toollist">
-          <li>AWS IAM, EC2, CloudWatch</li>
+          <li>AWS EC2, CloudWatch, Cognito, RDS</li>
           <li>Google Cloud Platform</li>
-          <li>Secrets and key management</li>
-          <li>VPC and firewall rules</li>
-          <li>Hardening and review</li>
+          <li>Security groups and firewall rules</li>
+          <li>VPC routing and DNS</li>
+          <li>Docker and GitHub Actions</li>
         </ul>
       </div>
-      <div class="focus__col">
+      <div class="focus__col" style="--c: var(--c-green)">
         <h3>Security monitoring</h3>
         <p>SOC analysis: reading logs and alerts to find the signal, mapped to attacker behaviour.</p>
         <ul class="toollist">
@@ -288,7 +411,7 @@ a.link:hover { text-decoration-color: var(--color-accent); }
           <li>MITRE ATT&amp;CK mapping</li>
           <li>Wireshark</li>
           <li>Alert triage</li>
-          <li>Threat detection</li>
+          <li>CloudWatch log review</li>
         </ul>
       </div>
     </div>
@@ -322,10 +445,10 @@ a.link:hover { text-decoration-color: var(--color-accent); }
       <div class="row">
         <div>
           <div class="row__title">Cybersecurity Intern</div>
-          <div class="row__meta">Codesbizz IT, 2026 to present</div>
+          <div class="row__meta">Codesbizz IT, May 2026 to present</div>
         </div>
         <div class="row__body">
-          Web, API and backend security testing before deployment, and cloud security work across AWS and Google Cloud.
+          Functional and security testing of web apps and APIs before deployment. Cloud network security on AWS and Google Cloud, CloudWatch log analysis, and automated security checks in CI/CD.
         </div>
       </div>
       <div class="row row--solo">
@@ -353,11 +476,11 @@ a.link:hover { text-decoration-color: var(--color-accent); }
       </div>
       <div class="row">
         <div>
-          <div class="row__title">Offensive labs</div>
-          <div class="row__meta">Weekly practice</div>
+          <div class="row__title">Android pentesting</div>
+          <div class="row__meta">Practice apps</div>
         </div>
         <div class="row__body">
-          Web, network and privilege-escalation rooms to keep practical exploitation skills sharp.
+          Static and dynamic testing with adb, apktool, JADX, MobSF, Frida and Objection.
         </div>
       </div>
     </div>
@@ -371,23 +494,23 @@ a.link:hover { text-decoration-color: var(--color-accent); }
       <div class="row">
         <div>
           <div class="row__title">eJPT</div>
-          <div class="row__meta">INE Security</div>
+          <div class="row__meta">INE, April 2026</div>
         </div>
         <div class="row__body">eLearnSecurity Junior Penetration Tester: hands-on network and web exploitation.</div>
       </div>
       <div class="row">
         <div>
-          <div class="row__title">Cloud Associate</div>
-          <div class="row__meta">INE</div>
+          <div class="row__title">Certified Cloud Associate</div>
+          <div class="row__meta">INE, January 2026</div>
         </div>
-        <div class="row__body">Cloud security fundamentals across major providers.</div>
+        <div class="row__body">Associate-level cloud certification.</div>
       </div>
       <div class="row">
         <div>
-          <div class="row__title">Cybersecurity Certificate</div>
-          <div class="row__meta">Google</div>
+          <div class="row__title">Foundations of Cybersecurity</div>
+          <div class="row__meta">Google, May 2025</div>
         </div>
-        <div class="row__body">Foundations of security, networks, SIEM tooling and incident response.</div>
+        <div class="row__body">Introductory course on core security concepts.</div>
       </div>
     </div>
   </section>
